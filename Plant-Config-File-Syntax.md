@@ -35,7 +35,7 @@ An Item Section can contain the following fields:
   * **r** -> **(int, 0-255)**
   * **g** -> **(int, 0-255)**
   * **b** -> **(int, 0-255)**
-* **consumable** -> **(Consumable Section, optional)** Defines consumable behavior for item; only applicable to item sections that define plant items.
+* **consumable** -> **([Consumable Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax#consumable-section), optional)** Defines consumable behavior for item; only applicable to item sections that define plant items.
 
 Item Section Fields Raw:
 ```
