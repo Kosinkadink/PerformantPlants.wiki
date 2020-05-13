@@ -4,14 +4,14 @@ A plant configuration file is composed of the following subsections inside a YAM
 3. Recipes (OPTIONAL)
 4. Growing (OPTIONAL)
 
-# Item Section
+## Item Section
 
 An Item Section can contain the following fields:
 * **material** -> **(string, optional)** Defines appearance of item by [Material](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) enum. If set to PLAYER_HEAD or PLAYER_WALL_HEAD, skull-texture field is applied. Not used if link field is set.
 * **skull-texture** -> **(string, optional)** Encoded texture url to apply to PLAYER_HEAD or PLAYER_WALL_HEAD. Only used if material is set to those values.
 * **link** -> **(string, optional)** Links to plant item/good/seed defined in any present plant config. Item sections that create a plant item cannot contain a link to avoid circular references.
 * **display-name** -> **(string, optional but recommended)** Display name of item. Supports formatting codes with the '&' symbol. By default, the display name will be colored light purple.
-* **amount** -> **(int > 0, default 1)** Amount of item in item stack.
+* **amount** -> **(int > 0, default: 1)** Amount of item in item stack.
 * **lore** -> **(list of strings, optional)** Lore to display alongside item. Supports formatting codes with the '&' symbol.
 * **buy-price** -> **(double/int, optional)** Price to buy item. Only relevant if Vault plugin is present.
 * **sell-price** -> **(double/int, optional)** Price to sell item. Only relevant if Vault plugin is present.
@@ -21,17 +21,15 @@ An Item Section can contain the following fields:
 * **potion-effects** -> **(list of strings, optional)** Potion effects to apply to item by [PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html) enum. Only applied if material is of type Potion. Syntax is "potionEffectType:duration:amplifier", or "potionEffectType:duration" if amplifier is assumed to be 0. Amplifier value of 0 is the default level of potion effect and lags behind the number in the name by 1. E.g. amplifier value 1 produces a level 2 potion effect.
 * **potion-data** -> **(subsection, optional)** Base potion, only applied if material is of type Potion.
   * **type** -> **(string, required)** Base potion defined by [PotionType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionType.html) enum.
-  * **extended** -> **(true/false, optional)** Sets whether potion is extended; as if added redstone to base potion.
-  * **upgraded** -> **(true/false, optional)** Sets whether potion is upgraded; as if added glowstone to base potion.
+  * **extended** -> **(true/false, default: false)** Sets whether potion is extended; as if added redstone to base potion.
+  * **upgraded** -> **(true/false, default: false)** Sets whether potion is upgraded; as if added glowstone to base potion.
 * **potion-color** -> **(subsection, optional)** Color for potion, only applied if material is of type Potion. Expects r/g/b values between 0 and 255.
   * **r** -> **(int, 0-255)**
   * **g** -> **(int, 0-255)**
   * **b** -> **(int, 0-255)**
 * **consumable** -> **(Consumable Section, optional)** Defines consumable behavior for item; only applicable to item sections that define plant items.
 
-## All Item Section Settings
-
-Item Section Example:
+Item Section Fields Raw:
 ```
 material: <Material> # (string, ignored if link set)
 skull-texture: <Encoded Texture String> # (string, only relevant if material is PLAYER_HEAD or PLAYER_WALL_HEAD) 
@@ -59,5 +57,43 @@ potion-color: # (optional)
   b: <0-255> # (int)
 
 ```
+
+## Required Item Section
+
+A Required Item Section can contain the following fields:
+* **item** -> **([Item Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax/_edit#item-section), required)** Item that is required; can include link to a plant item.
+* **take-item** -> **(true/false, default: false)** Whether the required item should be taken/decremented
+* **in-hand** -> **(true/false, default: false)** Whether the required item should be in hand (either main or offhand) to count
+* **add-damage** -> **(int > 0, default: 0)** Damage to be added to required item. Only affects damageable items. 
+
+Required Item Section Fields Raw:
+```
+item: # (Item Section, link allowed, required)
+take-item: <true/false> (boolean, default: false)
+in-hand: <true/false> (boolean, default: false)
+add-damage: <damage amount> (int > 0, default: 0)
+```
+
+## Consumable Section
+
+A Consumable Section is a map of different consumption effects based on items held in hands/inventory. Due to limitations of the built-in YAML configuration access point in Spigot, the list of consumables has to be provided as different entries in a map; see the Consumable Section Fields Example.
+
+Consumable Section Fields Raw:
+```
+consumable:
+  0:
+    required-items: (map of Required Item Section, optional, defaults to no required items)
+      0: # (Required Item Section)
+    take-item: <true/false> (boolean, default: true)
+    missing-food: <true/false> (boolean, default: false)
+    normal-eat: <true/false> (boolean, default: true)
+    add-damage: <damage amount> (int > 0, default: 0)
+    give-items: (map of Item Section, optional)
+      0: # (Item Section)
+    effects: (map of Effects, optional)
+      0: # (Effect Section)   
+```
+
+
 
 Full Example Plant Configuration File:
