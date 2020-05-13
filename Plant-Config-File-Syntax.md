@@ -4,6 +4,14 @@ A plant configuration file is composed of the following subsections inside a YAM
 3. Recipes (OPTIONAL)
 4. Growing (OPTIONAL)
 
+Plant Item Id of item created by a plant config file is the filename of the plant config. E.g. plant item created by file named corn.yml would have the id of 'corn'.
+
+# Plant Config Syntax
+
+TODO: write stuff here on the sections mentioned above
+
+# Subsection Syntax
+
 ## Item Section
 
 An Item Section can contain the following fields:
@@ -94,6 +102,10 @@ consumable:
       0: # (Effect Section)   
 ```
 
+# Effect Syntax
 
+TODO: write stuff about syntax for each effect type
 
-Full Example Plant Configuration File:
+# Recipe Syntax
+
+TODO: write stuff about syntax for each recipe type
