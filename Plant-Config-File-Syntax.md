@@ -7,36 +7,57 @@ A plant configuration file is composed of the following subsections inside a YAM
 # Item Section
 
 An Item Section can contain the following fields:
-* Material -> Defines appearance of item by [Material](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) enum. If set to PLAYER_HEAD or PLAYER_WALL_HEAD, skull-texture field is applied.
+* **material** -> **(string, optional)** Defines appearance of item by [Material](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) enum. If set to PLAYER_HEAD or PLAYER_WALL_HEAD, skull-texture field is applied. Not used if link field is set.
+* **skull-texture** -> **(string, optional)** Encoded texture url to apply to PLAYER_HEAD or PLAYER_WALL_HEAD. Only used if material is set to those values.
+* **link** -> **(string, optional)** Links to plant item/good/seed defined in any present plant config. Item sections that create a plant item cannot contain a link to avoid circular references.
+* **display-name** -> **(string, optional but recommended)** Display name of item. Supports formatting codes with the '&' symbol. By default, the display name will be colored light purple.
+* **amount** -> **(int > 0, default 1)** Amount of item in item stack.
+* **lore** -> **(list of strings, optional)** Lore to display alongside item. Supports formatting codes with the '&' symbol.
+* **buy-price** -> **(double/int, optional)** Price to buy item. Only relevant if Vault plugin is present.
+* **sell-price** -> **(double/int, optional)** Price to sell item. Only relevant if Vault plugin is present.
+* **damage** -> **(int, optional)** Damage to apply to an item (0 is no damage). Only applicable to damageable item types.
+* **unbreakable** -> **(true/false, optional)** Sets whether item is breakable. Only applicable to damageable item types.
+* **enchantments** -> **(list of strings, optional)** Enchantments to apply to item by [Enchantment](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html) enum. Syntax is "enchantment:level", starting at 1 for Level 1.
+* **potion-effects** -> **(list of strings, optional)** Potion effects to apply to item by [PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html) enum. Only applied if material is of type Potion. Syntax is "potionEffectType:duration:amplifier", or "potionEffectType:duration" if amplifier is assumed to be 0. Amplifier value of 0 is the default level of potion effect and lags behind the number in the name by 1. E.g. amplifier value 1 produces a level 2 potion effect.
+* **potion-data** -> **(subsection, optional)** Base potion, only applied if material is of type Potion.
+  * **type** -> **(string, required)** Base potion defined by [PotionType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionType.html) enum.
+  * **extended** -> **(true/false, optional)** Sets whether potion is extended; as if added redstone to base potion.
+  * **upgraded** -> **(true/false, optional)** Sets whether potion is upgraded; as if added glowstone to base potion.
+* **potion-color** -> **(subsection, optional)** Color for potion, only applied if material is of type Potion. Expects r/g/b values between 0 and 255.
+  * **r** -> **(int, 0-255)**
+  * **g** -> **(int, 0-255)**
+  * **b** -> **(int, 0-255)**
+* **consumable** -> **(Consumable Section, optional)** Defines consumable behavior for item; only applicable to item sections that define plant items.
 
 ## All Item Section Settings
 
 Item Section Example:
 ```
-material: <Material> (string, ignored if link set)
-skull-texture: <Encoded Texture String> (string, only relevant if material is PLAYER_HEAD or PLAYER_WALL_HEAD) 
-link: <plant id> (string, optional)
-amount: <amount> (int, default: 1)
-lore: (list of strings, optional)
+material: <Material> # (string, ignored if link set)
+skull-texture: <Encoded Texture String> # (string, only relevant if material is PLAYER_HEAD or PLAYER_WALL_HEAD) 
+link: <plant id> # (string, optional)
+display-name: <name> # (string, optional but recommended)
+amount: <amount> # (int, default: 1)
+lore: # (list of strings, optional)
   - 'list of lore strings'
-buy-price: <price> (double/int, optional)
-sell-price: <price> (double/int, optional)
-enchantments: (list of strings, optional)
-  - '<enchantment:level>' (e.g. -> 'sharpness:5')
-potion-effects: (list of strings, optional)
-  - '<potionEffectType:duration:amplifier>' (e.g. -> 'regeneration:200:1)
-  - '<potionEffectType:duration> (assumes amplifier is 0)
-potion-data: (base potion, string, optional)
-  type: <potion type> (string, required)
-  extended: <true/false> (extended duration, boolean, optional)
-  upgraded: <true/false> (upgraded effect, boolean, optional)
-potion-color: (optional)
-  r: <0-255> (int)
-  g: <0-255> (int)
-  b: <0-255> (int)
+buy-price: <price> # (double/int, optional)
+sell-price: <price> # (double/int, optional)
+damage: <damage amount> # (int, optional)
+unbreakable: <true/false> * (boolean, optional)
+enchantments: # (list of strings, optional)
+  - '<enchantment:level>' # (e.g. -> 'sharpness:5')
+potion-effects: # (list of strings, optional)
+  - '<potionEffectType:duration:amplifier>' # (e.g. -> 'regeneration:200:1)
+  - '<potionEffectType:duration> # (assumes amplifier is 0)
+potion-data: # (base potion, string, optional)
+  type: <potion type> # (string, required)
+  extended: <true/false> # (extended duration, boolean, optional)
+  upgraded: <true/false> # (upgraded effect, boolean, optional)
+potion-color: # (optional)
+  r: <0-255> # (int)
+  g: <0-255> # (int)
+  b: <0-255> # (int)
 
 ```
-Possible values for fields:
-* Material
 
 Full Example Plant Configuration File:
