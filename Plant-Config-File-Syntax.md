@@ -61,7 +61,7 @@ potion-color: # (optional)
 ## Required Item Section
 
 A Required Item Section can contain the following fields:
-* **item** -> **([Item Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax/_edit#item-section), required)** Item that is required; can include link to a plant item.
+* **item** -> **([Item Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax/#item-section), required)** Item that is required; can include link to a plant item.
 * **take-item** -> **(true/false, default: false)** Whether the required item should be taken/decremented
 * **in-hand** -> **(true/false, default: false)** Whether the required item should be in hand (either main or offhand) to count
 * **add-damage** -> **(int > 0, default: 0)** Damage to be added to required item. Only affects damageable items. 
