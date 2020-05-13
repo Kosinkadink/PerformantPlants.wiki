@@ -1,1 +1,1 @@
-Welcome to the PerformantPlants wiki!
+PerformantPlants: custom plant plugin that doesn't lag your server to death (fingers crossed).
