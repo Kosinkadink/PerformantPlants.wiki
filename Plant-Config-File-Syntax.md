@@ -25,6 +25,8 @@ An Item Section can contain the following fields:
 * **sell-price** -> **(double/int, optional)** Price to sell item. Only relevant if Vault plugin is present.
 * **damage** -> **(int, optional)** Damage to apply to an item (0 is no damage). Only applicable to damageable item types.
 * **unbreakable** -> **(true/false, optional)** Sets whether item is breakable. Only applicable to damageable item types.
+* **custom-model-data** -> **(int, optional)** Sets CustomModelData property of item. As of version 1.15, cannot be longer than 7 digits and cannot start with 0.
+* **flags** -> **(list of strings, optional)** Item Flags to apply to an item by [ItemFlag](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html) enum. Include only one flag per list item.
 * **enchantments** -> **(list of strings, optional)** Enchantments to apply to item by [Enchantment](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html) enum. Syntax is "enchantment:level", starting at 1 for Level 1.
 * **potion-effects** -> **(list of strings, optional)** Potion effects to apply to item by [PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html) enum. Only applied if material is of type Potion. Syntax is "potionEffectType:duration:amplifier", or "potionEffectType:duration" if amplifier is assumed to be 0. Amplifier value of 0 is the default level of potion effect and lags behind the number in the name by 1. E.g. amplifier value 1 produces a level 2 potion effect.
 * **potion-data** -> **(subsection, optional)** Base potion, only applied if material is of type Potion.
