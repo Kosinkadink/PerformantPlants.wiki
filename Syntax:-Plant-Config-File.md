@@ -12,6 +12,23 @@ TODO: write stuff here on the sections mentioned above
 
 # Subsection Syntax
 
+## Value Types
+
+Plant configs have fields that may support either only YAML values or both YAML values and PlantScript blocks of certain Script Types.
+
+### YAML Values
+* **int** -> Denoted by numbers that don't contain a decimal place and are not surrounded by quotes. Examples: 0, -20, 5023
+* **double** -> Denoted by numbers that contain a decimal place and are not surrounded by quotes. Examples: 1.0, -20.5, 5023.4532
+* **string** -> Denoted by any sequence of characters on a line that may or may not be surrounded by quotes. If a parameter is of type **string**, then a sequence of numbers will also be read as a **string**. Examples: hello, 'hello', "hello123", 12345
+* **boolean** -> Denoted by writing **true** or **false**. Only strings 'true' and 'false' in parameters of type boolean will be transformed into their corresponding **boolean** values. Examples: true, false, 'true', 'false', "true", "false"
+
+### Script Types
+* **LONG** -> Denoted by any YAML **int** or any PlantScript block of type **LONG**.
+* **DOUBLE** -> Denoted by any YAML **double** or any PlantScript block of type **DOUBLE**.
+* **STRING** -> Denoted by any YAML **string** or any PlantScript block of type **STRING**.
+* **BOOLEAN** -> Denoted by any YAML **boolean** or any PlantScript block of type **BOOLEAN**.
+* **SCRIPT** -> Supports use of any PlantScript block of any type.
+
 ## Item Section
 
 An Item Section can contain the following fields:
