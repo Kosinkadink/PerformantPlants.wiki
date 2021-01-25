@@ -43,7 +43,7 @@ Plant configs have fields that may support either only YAML values or both YAML 
 > - "there"
 > ``` 
 * **list of (Section)** -> Denoted by a map, where the names of the keys are ignored but must be unique in the same map, and the values are Sections of stated type.
-  * Example of list of Consumable Sections (the 0 and 1 can be any strings that are unique):
+  * Example of list of [Consumable Sections](#consumable-section) (the 0 and 1 can be any strings that are unique):
 > ```
 > consumable:
 >   0:
@@ -52,7 +52,7 @@ Plant configs have fields that may support either only YAML values or both YAML 
 >     # Consumable Section here
 > ```
 * **map of (Section)** -> Denoted by a map, where the names of the keys are not ignored and must be unique in the same map, and the values are Section of stated type.
-  * Example of map of Item Sections:
+  * Example of map of [Item Sections](#item-section):
 > ```
 > goods:
 >   'item1':
@@ -63,9 +63,10 @@ Plant configs have fields that may support either only YAML values or both YAML 
 
 ## Item Section
 
-An Item Section describes the characteristics of an ItemStack. When defining a Plant Item, there are additional parameters that can be provided for Plant Item behavior, which will be in the Plant Item Section.
+An Item Section describes the characteristics of an ItemStack. When defining a Plant Item, there are additional parameters that can be provided for Plant Item behavior, which will be in the [Plant Item Section](#plant-item-definition-only-parameters).
 
-### Item Section (Plant Item Definitions can take additional parameters, listed lower):
+### Item Section
+Note: Plant Item Definitions can take additional parameters, listed below this section.
 * **material** -> **(string, optional)** Defines appearance of item by [Material](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) enum. If set to PLAYER_HEAD or PLAYER_WALL_HEAD, skull-texture field is applied. Not used if link field is set.
 * **skull-texture** -> **(string, optional)** Encoded texture url to apply to PLAYER_HEAD or PLAYER_WALL_HEAD. Only used if material is set to those values.
 * **link** -> **(string, optional)** Links to plant item/good/seed defined in any present plant config. Item sections that create a plant item cannot contain a link to avoid circular references.
@@ -90,8 +91,8 @@ An Item Section describes the characteristics of an ItemStack. When defining a P
 ### Plant Item Definition-Only Parameters:
 * **buy-price** -> **(double/int, optional)** Price to buy item. Only relevant if Vault plugin is present.
 * **sell-price** -> **(double/int, optional)** Price to sell item. Only relevant if Vault plugin is present.
-* **consumable** -> **([Consumable Storage Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax#consumable-section), optional)** Defines consumable behavior for item (right click).
-* **clickable** -> **([Consumable Storage Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax#consumable-section), optional)** Defines clickable behavior for item (left click).
+* **consumable** -> **([Consumable Storage Section](#consumable-storage-section), optional)** Defines consumable behavior for item (right click).
+* **clickable** -> **([Consumable Storage Section](#consumable-storage-section), optional)** Defines clickable behavior for item (left click).
 * **burn-time** -> **(int, default: 0)** Amount of ticks to act as fuel if put in a Furnace/Smoker/Blast Furnace fuel slot, or how many items to allow brewing for if put in a Brewing Stand fuel slot. If 0, cannot be used as fuel. Note, this only applies if the item Material can be used within said fuel slots; it does not allow unburnable Materials to be used as fuel.
 * **allow-anvil** -> **(boolean, default: false)** Whether item can be used in vanilla ways in an Anvil, such as if the Plant Item is a tool/weapon Material.
 * **allow-rename** -> **(boolean, default: false)** Whether item can be renamed in an anvil; a rename will cause the Plant Item to no longer be recognized as a Plant Item.
@@ -166,7 +167,7 @@ allow-wear: <true/false> (boolean, default: false)
 ## Required Item Section
 
 A Required Item Section can contain the following fields:
-* **item** -> **([Item Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax/#item-section), required)** Item that is required; can include link to a plant item.
+* **item** -> **([Item Section](#item-section), required)** Item that is required; can include link to a plant item.
 * **take-item** -> **(BOOLEAN, default: false)** Whether the required item should be taken/decremented.
 * **in-hand** -> **(BOOLEAN, default: false)** Whether the required item should be in hand (either main or offhand) to count.
 * **add-damage** -> **(LONG > 0, default: 0)** Damage to be added to required item. Only affects damageable items.
