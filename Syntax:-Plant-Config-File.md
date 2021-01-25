@@ -90,8 +90,8 @@ An Item Section describes the characteristics of an ItemStack. When defining a P
 ### Plant Item Definition-Only Parameters:
 * **buy-price** -> **(double/int, optional)** Price to buy item. Only relevant if Vault plugin is present.
 * **sell-price** -> **(double/int, optional)** Price to sell item. Only relevant if Vault plugin is present.
-* **consumable** -> **([Consumable Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax#consumable-section), optional)** Defines consumable behavior for item (right click).
-* **clickable** -> **([Consumable Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax#consumable-section), optional)** Defines clickable behavior for item (left click).
+* **consumable** -> **([Consumable Storage Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax#consumable-section), optional)** Defines consumable behavior for item (right click).
+* **clickable** -> **([Consumable Storage Section](https://github.com/Kosinkadink/PerformantPlants/wiki/Plant-Config-File-Syntax#consumable-section), optional)** Defines clickable behavior for item (left click).
 * **burn-time** -> **(int, default: 0)** Amount of ticks to act as fuel if put in a Furnace/Smoker/Blast Furnace fuel slot, or how many items to allow brewing for if put in a Brewing Stand fuel slot. If 0, cannot be used as fuel. Note, this only applies if the item Material can be used within said fuel slots; it does not allow unburnable Materials to be used as fuel.
 * **allow-anvil** -> **(boolean, default: false)** Whether item can be used in vanilla ways in an Anvil, such as if the Plant Item is a tool/weapon Material.
 * **allow-rename** -> **(boolean, default: false)** Whether item can be renamed in an anvil; a rename will cause the Plant Item to no longer be recognized as a Plant Item.
