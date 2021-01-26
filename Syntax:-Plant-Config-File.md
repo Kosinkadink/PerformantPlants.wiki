@@ -43,7 +43,7 @@ Plant configs have fields that may support either only YAML values or both YAML 
 > - "there"
 > ``` 
 * **list of (Section)** -> Denoted by a map, where the names of the keys are ignored but must be unique in the same map, and the values are Sections of stated type.
-  * Example of list of [Consumable Sections](#consumable-section) (the 0 and 1 can be any strings that are unique):
+  * Example of list of [Consumable Sections](#consumable-section), which is the definition of a [Consumable Storage Section](#consumable-storage-section) (the 0 and 1 can be any strings that are unique):
 > ```
 > consumable:
 >   0:
@@ -142,26 +142,104 @@ potion-color: # (optional)
 #### Plant Item Definition-Only Parameters
 buy-price: <price> # (double/int, optional)
 sell-price: <price> # (double/int, optional)
-consumable: # (Consumable Storage Section, optional)
-clickable: # (Consumable Storage Section, optional)
+consumable:
+  # (Consumable Storage Section, optional)
+clickable:
+  # (Consumable Storage Section, optional)
 burn-time: <ticks> # (int > 0, default: 0)
-allow-anvil: <true/false> (boolean, default: false)
-allow-rename: <true/false> (boolean, default: false)
-allow-smithing: <true/false> (boolean, default: false)
-allow-grindstone: <true/false> (boolean, default: false)
-allow-stonecutter: <true/false> (boolean, default: false)
-allow-enchanting: <true/false> (boolean, default: false)
-allow-beacon: <true/false> (boolean, default: false)
-allow-loom: <true/false> (boolean, default: false)
-allow-cartography: <true/false> (boolean, default: false)
-allow-crafting: <true/false> (boolean, default: false)
-allow-fuel: <true/false> (boolean, default: false)
-allow-smelting: <true/false> (boolean, default: false)
-allow-brewing: <true/false> (boolean, default: false)
-allow-ingredient: <true/false> (boolean, default: false)
-allow-consume: <true/false> (boolean, default: false)
-allow-entity-interact: <true/false> (boolean, default: false)
-allow-wear: <true/false> (boolean, default: false)
+allow-anvil: <true/false> # (boolean, default: false)
+allow-rename: <true/false> # (boolean, default: false)
+allow-smithing: <true/false> # (boolean, default: false)
+allow-grindstone: <true/false> # (boolean, default: false)
+allow-stonecutter: <true/false> # (boolean, default: false)
+allow-enchanting: <true/false> # (boolean, default: false)
+allow-beacon: <true/false> # (boolean, default: false)
+allow-loom: <true/false> # (boolean, default: false)
+allow-cartography: <true/false> # (boolean, default: false)
+allow-crafting: <true/false> # (boolean, default: false)
+allow-fuel: <true/false> # (boolean, default: false)
+allow-smelting: <true/false> # (boolean, default: false)
+allow-brewing: <true/false> # (boolean, default: false)
+allow-ingredient: <true/false> # (boolean, default: false)
+allow-consume: <true/false> # (boolean, default: false)
+allow-entity-interact: <true/false> # (boolean, default: false)
+allow-wear: <true/false> # (boolean, default: false)
+```
+
+## Interact Storage Section
+
+An Interact Storage Section defines behavior for a plant block, but can be used in other ways to filter behavior based on a player's inventory. It consists of an 'items' section (list of [Interact Sections](#interact-section)) and a 'default' section (standalone [Interact Section](#interact-section)) that is only used if there is no 'items' section or there are no matches in the 'items' section. At least **one** of these sections must be defined for an Interact Storage Section, that being 'items' and 'default'. If multiple [Interact Sections](#interact-section) match, the **last** match will be used. 
+
+Interact Storage Section Fields Raw:
+```
+'items':
+  0:
+    # Interact Section
+'default':
+  # Interact Section
+``` 
+
+### Interact Section
+
+## Consumable Storage Section
+
+A Consumable Storage Section is a list of [Consumable Sections](#consumable-section) with different requirements defined. If multiple Consumable Sections have matching requirements, the **last** match will be used.
+
+Consumable Storage Section Fields Raw:
+```
+0:
+  # (Consumable Section, required)
+1:
+  # (Consumable Section, only one is required)
+```
+
+### Consumable Section
+A Consumable Section defines 1) conditions for a Consumable Section to be matched and 2) actions to perform if selected.
+
+Conditions for matching are given by the following fields:
+* **condition** -> **(BOOLEAN, default: true)** PlantScript to execute to check if this required item should be used.
+* **required-items** -> List of [Required Item Sections](#required-item-section) that contains the required items for this Consumable Section to be matched.
+* **missing-food** -> **(BOOLEAN, default: false)** Whether player needs to have a non-full food bar for this Consumable Section to be matched.
+
+Actions to perform are given by the following fields:
+* **do-if** -> **(BOOLEAN, default: true)** PlantScript to execute to determine if '-on-do' actions should be done.
+* **script** -> **(SCRIPT, optional)** PlantScript to execute regardless of 'do-if' result
+* **script-on-do** -> **(SCRIPT, optional)** PlantScript to execute only if 'do-if' is true.
+* **script-on-not-do** -> **(SCRIPT, optional)** PlantScript to execute only if 'do-if' is false.
+* **take-item** -> **(BOOLEAN, default: true)** Whether the consumable item should be taken/decremented.
+* **only-take-item-on-do** -> **(BOOLEAN, default: true)** Whether take-item only matters if 'do-if' is true; if this field is true, then item can only be taken if 'do-if' is true.
+* **normal-eat** -> **(BOOLEAN, default: true)** Whether item should be consumed directly on click or if item needs to be 'eaten' same as vanilla. This only applies to items with Materials that are eatable in vanilla, otherwise it has no effect.
+* **effects** -> [Effect Storage Section](#effect-storage-section) of effects to perform.
+* **only-effects-on-do** -> **(BOOLEAN, default: true)** Whether 'effects' should happen only if 'do-if' is true.
+* **add-damage** -> **(LONG > 0, default: 0)** Damage to be added to required item. Only affects damageable items.
+* **only-add-damage-on-do** -> **(BOOLEAN, default: true)** Whether 'add-damage' should happen only if 'do-if' is true.
+* **give-items** -> List of [Item Sections](#item-sections) that contains items to give to player.
+* **only-give-items-on-do** -> **(BOOLEAN, default: true)** Whether items should be given only if 'do-if' is true.
+
+Consumable Subsection Fields Raw:
+```
+##### Matching
+condition: <BOOLEAN>
+required-items: (map of Required Item Section, optional, defaults to no required items)
+  0: # (Required Item Section)
+missing-food: <BOOLEAN>
+##### Action
+do-if: <BOOLEAN>
+script: <SCRIPT>
+script-on-do: <SCRIPT>
+script-on-not-do: <SCRIPT>
+take-item: <BOOLEAN>
+only-take-item-on-do: <BOOLEAN>
+normal-eat: <BOOLEAN>
+effects:
+  # (Effect Storage Section)
+only-effects-on-do: <BOOLEAN>
+add-damage: <damage amount> # (LONG > 0)
+only-add-damage-on-do: <BOOLEAN>
+give-items: # (map of Item Section)
+  0:
+    # (Item Section)
+only-give-items-on-do: <BOOLEAN>
 ```
 
 ## Required Item Section
@@ -175,44 +253,17 @@ A Required Item Section can contain the following fields:
 
 Required Item Section Fields Raw:
 ```
-item: # (Item Section, link allowed, required)
-take-item: <BOOLEAN> # (BOOLEAN, default: false)
-in-hand: <BOOLEAN> # (BOOLEAN, default: false)
-add-damage: <LONG> # (LONG capped at 0, default: 0)
-condition: <BOOLEAN> # (BOOLEAN, default: true)
+item:
+  # (Item Section, required)
+take-item: <BOOLEAN>
+in-hand: <BOOLEAN>
+add-damage: <LONG> # (LONG > 0)
+condition: <BOOLEAN>
 ```
 
-## Consumable Storage Section
+## Effect Storage Section
 
-A Consumable Storage Section is a list of Consumable Sections with different requirements defined. Note that 'list' in this context means a map of relevant sections, with the name of the keys just needing to be different from one another for parsing purposes. If multiple Consumable Sections have matching requirements, the **last** match will be used.
-
-Consumable Storage Section Fields Raw:
-```
-consumable:
-  0:
-    # (Consumable Subsection, required) Possible consumable action 
-```
-
-### Consumable Section
-A Consumable Section can have the following fields:
-* **required-items** -> section list of 
-
-```
-required-items: (map of Required Item Section, optional, defaults to no required items)
-      0: # (Required Item Section)
-    take-item: <true/false> (boolean, default: true)
-    missing-food: <true/false> (boolean, default: false)
-    normal-eat: <true/false> (boolean, default: true)
-    add-damage: <damage amount> (int > 0, default: 0)
-    give-items: (map of Item Section, optional)
-      0: # (Item Section)
-    effects: (map of Effects, optional)
-      0: # (Effect Section)  
-```
-
-Consumable Subsection Fields Raw
-
-# Effect Syntax
+### Effect Section
 
 TODO: write stuff about syntax for each effect type
 
