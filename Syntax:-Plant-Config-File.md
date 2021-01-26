@@ -47,18 +47,18 @@ Plant configs have fields that may support either only YAML values or both YAML 
 > ```
 > consumable:
 >   0:
->     # Consumable Section here
+>     # (Consumable Section)
 >   1:
->     # Consumable Section here
+>     # (Consumable Section)
 > ```
 * **map of (Section)** -> Denoted by a map, where the names of the keys are not ignored and must be unique in the same map, and the values are Section of stated type.
   * Example of map of [Item Sections](#item-section):
 > ```
 > goods:
 >   'item1':
->     # Item Section
+>     # (Item Section)
 >   'item2':
->     # Item Section
+>     # (Item Section)
 > ```
 
 ## Item Section
@@ -174,12 +174,34 @@ Interact Storage Section Fields Raw:
 ```
 'items':
   0:
-    # Interact Section
+    # (Interact Section)
 'default':
-  # Interact Section
+  # (Interact Section)
 ``` 
 
 ### Interact Section
+An Interact Section defines 1) conditions for an Interact Section to be matched and 2) actions to perform if selected.
+
+Conditions for matching are given by the following fields:
+* **condition** -> **(BOOLEAN, default: true)** PlantScript to execute to check if this Interact Section should be used.
+* **required-block-faces** -> **(list of strings, optional)** Block Faces interacted with by [BlockFace](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html)
+* **match-material** -> **(boolean, optional)** Determines if item matching should compare Material instead of full Item Stack similarity.
+* **match-enchantments** -> **(boolean, optional)** Determines if item matching should compare Enchantments instead of full Item Stack similarity.
+* **match-enchantment-level** -> **(boolean, optional)** Determines if item matching should compare Enchantment Levels instead of full Item Stack similarity. 
+
+Actions to perform are given by the following fields:
+* **do-if** -> **(BOOLEAN, default: true)** PlantScript to execute to determine if '-on-do' actions should be done.
+* **script** -> **(SCRIPT, optional)** PlantScript to execute regardless of 'do-if' result
+* **script-on-do** -> **(SCRIPT, optional)** PlantScript to execute only if 'do-if' is true.
+* **script-on-not-do** -> **(SCRIPT, optional)** PlantScript to execute only if 'do-if' is false.
+* **take-item** -> **(BOOLEAN, default: true)** Whether the consumable item should be taken/decremented.
+* **only-take-item-on-do** -> **(BOOLEAN, default: true)** Whether take-item only matters if 'do-if' is true; if this field is true, then item can only be taken if 'do-if' is true.
+
+
+* **effects** -> [Effect Storage Section](#effect-storage-section) of effects to perform.
+* **only-effects-on-do** -> **(BOOLEAN, default: true)** Whether 'effects' should happen only if 'do-if' is true.
+* **consumable** -> [Consumable Storage Section](#consumable-storage-section) that contains effects to perform within a consumable.
+* **only-consumable-effects-on-do** -> **(BOOLEAN, default: true)** Whether 'comsumable' should happen only if 'do-if' is true.
 
 ## Consumable Storage Section
 
@@ -197,7 +219,7 @@ Consumable Storage Section Fields Raw:
 A Consumable Section defines 1) conditions for a Consumable Section to be matched and 2) actions to perform if selected.
 
 Conditions for matching are given by the following fields:
-* **condition** -> **(BOOLEAN, default: true)** PlantScript to execute to check if this required item should be used.
+* **condition** -> **(BOOLEAN, default: true)** PlantScript to execute to check if this Consumable Section should be used.
 * **required-items** -> List of [Required Item Sections](#required-item-section) that contains the required items for this Consumable Section to be matched.
 * **missing-food** -> **(BOOLEAN, default: false)** Whether player needs to have a non-full food bar for this Consumable Section to be matched.
 
@@ -260,6 +282,9 @@ in-hand: <BOOLEAN>
 add-damage: <LONG> # (LONG > 0)
 condition: <BOOLEAN>
 ```
+
+## Drop Storage Section
+
 
 ## Effect Storage Section
 
